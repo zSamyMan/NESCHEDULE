@@ -29,6 +29,10 @@ config_draw:
     PRINT 2, str_help4
     lda #25
     jsr line_out
+    jsr line_clear
+    PRINT 2, str_help5
+    lda #26
+    jsr line_out
 
     lda #0
     sta draw_i
@@ -133,11 +137,7 @@ cs_proc:
 cs_preset:
     jsr line_clear
     PRINT 2, str_preset
-    lda preset_idx
-    clc
-    adc #1
-    ldy #9
-    jsr put_dec2
+    jsr cs_cursor
     lda preset_idx
     asl
     tax
@@ -145,7 +145,7 @@ cs_preset:
     sta sptr
     lda preset_names+1,x
     sta sptr+1
-    ldy #13
+    ldy #15
     jsr put_str
     lda #18
     jmp line_out

@@ -68,7 +68,10 @@ MAX_BURST     = 15
 MAX_QUANTUM   = 8
 NUM_SPEEDS    = 7
 DEFAULT_SPEED = 5           /* 30 frames por tick */
-NUM_PRESETS   = 4
+NUM_PRESETS   = 5
+PRESET_RANDOM = 4           /* Último cenário: chegadas e bursts sorteados */
+RANDOM_MAX_ARRIVAL = 15     /* Máscara da chegada sorteada (0 a 15) */
+CURSOR_PRESET = 9           /* Linha do cursor sobre o cenário */
 
 /* Fatias de tela atualizadas por frame */
 CONFIG_SLOTS  = 10

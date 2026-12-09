@@ -43,6 +43,11 @@ reset:
     jsr load_palette
     jsr sound_init
 
+    lda #$E1                /* Semente inicial, nunca pode ser zero */
+    sta rng
+    lda #$AC
+    sta rng+1
+
     lda #DEFAULT_SPEED
     sta speed_idx
     lda #0

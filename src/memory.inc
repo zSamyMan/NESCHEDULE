@@ -71,6 +71,7 @@ lead:        .res 1
 lalign:      .res 1
 divisor:     .res 1
 num:         .res 2
+rng:         .res 2         /* Estado do gerador pseudoaleatório */
 sum_tat:     .res 2
 sum_wait:    .res 2
 sum_resp:    .res 2

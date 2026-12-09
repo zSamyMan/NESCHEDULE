@@ -32,6 +32,7 @@ nmi:
 
     jsr ppu_flush           /* Precisa ocorrer dentro do vblank */
     jsr input_read
+    jsr rng_next            /* A semente depende de quando o usuário aperta os botões */
     jsr kernel_frame
 
     /* Só há processo na CPU em RUN e STEP. Nos outros modos roda o IDLE */

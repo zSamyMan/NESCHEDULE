@@ -23,6 +23,7 @@ speed_table:
     2 SAME ARRIVAL   todos chegam no tick 0, quantum 3
     3 IDLE GAPS      intervalos com a CPU ociosa, quantum 2
     4 SIX PROCESSES  carga máxima, quantum 4
+    5 RANDOM         chegadas e bursts sorteados, mantém processos e quantum (sem tabela)
     As entradas além de nproc são usadas se o número de processos for aumentado.
 */
 preset_nproc:
@@ -43,11 +44,12 @@ preset_burst:
     .byte 6, 2, 8, 3, 5, 4
 
 preset_names:
-    .addr str_preset1, str_preset2, str_preset3, str_preset4
+    .addr str_preset1, str_preset2, str_preset3, str_preset4, str_preset5
 str_preset1: .asciiz "CLASSIC"
 str_preset2: .asciiz "SAME ARRIVAL"
 str_preset3: .asciiz "IDLE GAPS"
 str_preset4: .asciiz "SIX PROCESSES"
+str_preset5: .asciiz "RANDOM"
 
 /* Nomes dos estados, na ordem das constantes ST_ */
 state_names:
@@ -76,9 +78,10 @@ str_preset:        .asciiz "PRESET"
 s_arrival:         .asciiz "ARRIVAL"
 s_burst:           .asciiz "BURST"
 str_help1:         .asciiz "UP/DOWN     SELECT LINE"
-str_help2:         .asciiz "LEFT/RIGHT  ARRIVAL/BURST"
+str_help2:         .asciiz "LEFT/RIGHT  FIELD OR PRESET"
 str_help3:         .asciiz "A/B         +1/-1"
-str_help4:         .asciiz "SELECT PRESET    START RUN"
+str_help4:         .asciiz "A ON PRESET RELOADS/REROLLS"
+str_help5:         .asciiz "SELECT PRESET    START RUN"
 
 /* Execução */
 str_tick:          .asciiz "TICK"
