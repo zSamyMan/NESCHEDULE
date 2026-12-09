@@ -28,11 +28,21 @@ A ROM é gerada em `build/neschedule.nes`.
 | Tela | Controles |
 | --- | --- |
 | Configuração | Cima/Baixo escolhe a linha, Esquerda/Direita alterna entre chegada e burst, A/B soma ou subtrai, Select carrega o próximo cenário, Start inicia |
+| Linha PRESET | Esquerda/Direita troca o cenário, A recarrega o cenário atual (no RANDOM, sorteia de novo) |
 | Execução | Start pausa e retoma, A avança um tick quando pausado, Select volta ao menu |
 | Resultados | Select ou Start volta ao menu |
 
 Limites: até 6 processos, chegada de 0 a 30, burst de 1 a 15, quantum de 1 a 8,
 velocidade de 1 a 60 frames por tick.
+
+Cenários: CLASSIC, SAME ARRIVAL, IDLE GAPS, SIX PROCESSES e RANDOM. O RANDOM sorteia
+chegada (0 a 15) e burst (1 a 15) de cada processo e mantém o número de processos e o quantum.
+O gerador é um LFSR de 16 bits avançado a cada frame, então o sorteio depende do momento
+em que o botão é apertado.
+
+A tela é atualizada em fatias, duas linhas por frame. Em velocidades abaixo de 6 frames
+por tick as linhas podem mostrar ticks diferentes por alguns frames. O estado do kernel
+não é afetado.
 
 ## Convenções do escalonador
 
@@ -49,6 +59,23 @@ velocidade de 1 a 60 frames por tick.
 python3 tools/rr_ref.py              # todos os cenários
 python3 tools/rr_ref.py --preset 3
 python3 tools/rr_ref.py --quantum 2 0:5 1:3 2:1
+```
+
+## Testes
+
+`tests/harness.cpp` executa a ROM sobre o núcleo do NESktop++ sem interface gráfica e
+dirige a tela de configuração pelo controle. `tests/run_tests.py` compara a RAM do kernel
+e o texto da tela de resultados com o modelo de referência.
+
+```
+make test                                  # usa ../../POO/NESktoplus/obj/libnescore.a
+make test NESKTOP=/caminho/do/NESktoplus
+```
+
+O harness também mostra uma troca de contexto instrução por instrução:
+
+```
+build/harness build/neschedule.nes build/neschedule.lbl wait:5 preset:3 press:start wait:20 trace_switch:200
 ```
 
 ## Estrutura
@@ -70,4 +97,7 @@ src/
 tools/
 ├── mkchr.py        gera a CHR (fonte e tiles do Gantt)
 └── rr_ref.py       modelo de referência
+tests/
+├── harness.cpp     executor headless sobre o núcleo do NESktop++
+└── run_tests.py    casos-limite, cenários, RANDOM e velocidades
 ```

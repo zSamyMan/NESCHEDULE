@@ -26,4 +26,15 @@ $(ROM): $(BUILD)/main.o nrom.cfg
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all clean
+
+
+# Testes automatizados sobre o núcleo do NESktop++ (requer obj/libnescore.a compilada)
+NESKTOP ?= ../../POO/NESktoplus
+HARNESS := $(BUILD)/harness
+
+$(HARNESS): tests/harness.cpp $(NESKTOP)/obj/libnescore.a | $(BUILD)
+	$(CXX) -std=c++17 -O2 -I$(NESKTOP)/src -o $@ $< $(NESKTOP)/obj/libnescore.a
+
+test: $(ROM) $(HARNESS)
+	$(PYTHON) tests/run_tests.py $(HARNESS) $(ROM) $(BUILD)/neschedule.lbl
+.PHONY: all clean test
