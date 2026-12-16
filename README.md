@@ -6,7 +6,7 @@ Trabalho da disciplina de Sistemas Operacionais, desenvolvido e testado no emula
 
 A ROM é um mini-kernel preemptivo real para o 6502:
 
-- A **NMI do vblank** é a interrupção de timer. Um tick do escalonador equivale a N frames.
+- A **NMI do vblank** age como interrupção de timer. Um tick do escalonador equivale a N frames.
 - A **troca de contexto** salva A, X, Y, P, PC e SP de cada processo no seu PCB e restaura o próximo com `RTI`.
 - Cada processo tem uma **fatia própria da pilha** (`$0100-$01FF` dividida em 32 bytes por contexto).
 - Os processos são rotinas 6502 de verdade. Só o contador do processo em execução avança, e uma
@@ -15,7 +15,7 @@ A ROM é um mini-kernel preemptivo real para o 6502:
 
 ## Compilação
 
-Requer o [cc65](https://cc65.github.io/) (`ca65` e `ld65`) e Python 3.
+Requer [cc65](https://cc65.github.io/) (`ca65` e `ld65`) e Python 3.
 
 ```
 make
@@ -41,7 +41,7 @@ O gerador é um LFSR de 16 bits avançado a cada frame, então o sorteio depende
 em que o botão é apertado.
 
 A tela é atualizada em fatias, duas linhas por frame. Em velocidades abaixo de 6 frames
-por tick as linhas podem mostrar ticks diferentes por alguns frames. O estado do kernel
+por tick as linhas podem mostrar ticks diferentes por alguns frames, o estado do kernel
 não é afetado.
 
 ## Convenções do escalonador
@@ -49,7 +49,9 @@ não é afetado.
 - Processos que chegam no mesmo tick em que outro é preemptado entram na fila antes dele.
 - Se o quantum esgota com a fila vazia, o processo continua com o quantum recarregado.
 - Uma troca de contexto é contada sempre que um processo diferente do anterior assume a CPU.
-- Turnaround = fim - chegada. Espera = turnaround - burst. Resposta = primeiro despacho - chegada.
+- Turnaround = fim - chegada.
+- Espera = turnaround - burst.
+- Resposta = primeiro despacho - chegada.
 
 ## Modelo de referência
 
